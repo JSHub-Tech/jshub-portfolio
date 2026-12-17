@@ -9,7 +9,6 @@ export const siteConfig = {
   tagline: 'A modern digital marketing agency turning attention into measurable revenue.',
   navLinks: [
     { label: 'Services', to: '/services' },
-    { label: 'Work', to: '/work' },
     { label: 'About', to: '/about' },
     { label: 'Contact', to: '/contact' },
   ],
