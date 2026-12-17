@@ -1,6 +1,6 @@
 export default function Container({ children, className = '' }) {
   return (
-    <div className={`max-w-6xl mx-auto px-6 sm:px-8 ${className}`}>
+    <div className={`max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 ${className}`}>
       {children}
     </div>
   );

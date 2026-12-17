@@ -10,34 +10,28 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const linkClass = ({ isActive }) =>
-    `relative py-1 text-sm font-medium transition-colors duration-200 ${
+    `relative py-1 text-sm transition-colors duration-200 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:origin-left after:transition-transform after:duration-200 ${
       isActive
-        ? 'text-ink after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:bg-brand'
-        : 'text-ink-muted hover:text-ink'
+        ? 'font-bold text-ink after:scale-x-100 after:bg-brand'
+        : 'font-medium text-ink-muted hover:text-ink after:scale-x-0 hover:after:scale-x-100 after:bg-ink'
     }`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-line-light bg-canvas/90 backdrop-blur-md">
       <Container>
-        <div className="flex h-20 items-center justify-between">
-          <BrandLogo theme="light" />
+        <div className="flex h-16 sm:h-20 items-center justify-between">
+          <BrandLogo theme="light" size="lg" />
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-9" aria-label="Primary">
-            {siteConfig.navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} className={linkClass}>
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
+          {/* Desktop nav + CTA aligned to the right */}
+          <div className="hidden md:flex items-center gap-9">
+            <nav className="flex items-center gap-8" aria-label="Primary">
+              {siteConfig.navLinks.map((link) => (
+                <NavLink key={link.to} to={link.to} className={linkClass}>
+                  {link.label}
+                </NavLink>
+              ))}
+            </nav>
 
-          <div className="hidden md:flex items-center gap-5">
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="hidden lg:inline-block text-xs font-medium text-ink-light hover:text-ink transition-colors"
-            >
-              {siteConfig.email}
-            </a>
             <Button to="/contact" variant="primary" className="px-5 py-2.5">
               Start a Project
               <FiArrowUpRight className="w-4 h-4" />
@@ -66,8 +60,10 @@ export default function Navbar() {
                   to={link.to}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `py-1.5 text-lg font-medium ${
-                      isActive ? 'text-brand' : 'text-ink-muted hover:text-ink'
+                    `py-1.5 text-lg ${
+                      isActive
+                        ? 'font-bold text-brand underline decoration-2 underline-offset-4'
+                        : 'font-medium text-ink-muted hover:text-ink'
                     }`
                   }
                 >
@@ -76,13 +72,7 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="pt-4 border-t border-line-light flex flex-col gap-3">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="text-sm text-ink-muted"
-              >
-                {siteConfig.email}
-              </a>
+            <div className="pt-4 border-t border-line-light">
               <Button
                 to="/contact"
                 variant="primary"

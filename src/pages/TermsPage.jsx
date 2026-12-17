@@ -1,3 +1,4 @@
+import SEO from '../components/seo/SEO';
 import { siteConfig } from '../data/siteConfig';
 import Container from '../components/ui/Container';
 import SectionHeader from '../components/ui/SectionHeader';
@@ -31,17 +32,23 @@ const clauses = [
 
 export default function TermsPage() {
   return (
-    <section className="py-16 sm:py-24">
+    <>
+      <SEO
+        title="Terms of Service"
+        description="Read the website Terms of Service for JSHub Digital Marketing Agency."
+        path="/terms"
+      />
+      <section className="py-12 sm:py-20">
       <Container>
         <div className="max-w-3xl">
           <SectionHeader
             eyebrow="Legal"
             title="Terms of Service"
             description="Last updated: December 2026"
-            className="mb-12"
+            className="mb-8 sm:mb-12"
           />
 
-          <div className="space-y-8 rounded-3xl bg-white border border-stone-200 p-7 sm:p-10">
+          <div className="space-y-6 sm:space-y-8 rounded-2xl sm:rounded-3xl bg-white border border-stone-200 p-5 sm:p-8 lg:p-10 break-words">
             {clauses.map((clause) => (
               <div key={clause.heading} className="space-y-2">
                 <h2 className="text-lg font-bold text-ink">{clause.heading}</h2>
@@ -54,5 +61,6 @@ export default function TermsPage() {
         </div>
       </Container>
     </section>
+    </>
   );
 }

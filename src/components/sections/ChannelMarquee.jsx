@@ -1,12 +1,12 @@
 const tickerItems = [
   'Paid Social Ads',
   'Short-Form Reels',
-  'Technical SEO',
-  'Conversion Landing Pages',
+  'Google Search & SEO',
+  'High-Converting Pages',
   'Brand Identity',
-  'Email Retention Flows',
-  'Creative Testing',
-  'Google Search',
+  'Automated Email Flows',
+  'Ad Creative Testing',
+  'Google Ads',
 ];
 
 export default function ChannelMarquee() {
@@ -15,7 +15,7 @@ export default function ChannelMarquee() {
   return (
     <section
       aria-label="Core capabilities"
-      className="bg-canvas-dark text-white py-4 border-y border-stone-800 overflow-hidden"
+      className="bg-canvas-dark text-white py-4 border-y border-line-dark overflow-hidden"
     >
       <div className="flex w-max animate-marquee items-center gap-8">
         {repeated.map((item, idx) => (
@@ -23,7 +23,7 @@ export default function ChannelMarquee() {
             <span className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-stone-200">
               {item}
             </span>
-            <span className="text-brand-bright text-sm" aria-hidden="true">
+            <span className="text-red-400 text-sm" aria-hidden="true">
               ✦
             </span>
           </div>
