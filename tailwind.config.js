@@ -5,43 +5,35 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
+      },
       colors: {
-        background: {
-          main: '#1A1D21',
-          sidebar: '#1D2024',
-          footer: '#121417',
+        canvas: {
+          DEFAULT: '#F5F2EB',
+          white: '#FFFFFF',
+          sand: '#EBE6DC',
+          dark: '#121211',
+          charcoal: '#1B1B19',
         },
-        accent: {
-          red: '#D32F2F',
-          yellow: '#D9A01B',
-          teal: '#00A896',
-          blue: '#00A3C1',
-          cyan: '#00E5FF'
-        }
+        ink: {
+          DEFAULT: '#121211',
+          muted: '#44403C',
+          light: '#78716C',
+        },
+        line: {
+          light: '#E2DDD3',
+          dark: '#2B2B28',
+        },
+        brand: {
+          DEFAULT: '#AC2C2B',
+          hover: '#8E2221',
+          soft: '#F6E5E4',
+        },
       },
-      keyframes: {
-        'reverse-spin': {
-          from: { transform: 'rotate(360deg)' },
-          to: { transform: 'rotate(0deg)' },
-        },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-25px)' },
-        },
-        'shine': {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(200%)' }
-        }
-      },
-      animation: {
-        'spin-extremely-slow': 'spin 40s linear infinite',
-        'spin-slow': 'spin 15s linear infinite',
-        'reverse-spin': 'reverse-spin 10s linear infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'float-delayed': 'float 7s ease-in-out infinite 3s',
-        'shine': 'shine 1.5s ease-in-out forwards'
-      }
     },
   },
   plugins: [],
-}
+};

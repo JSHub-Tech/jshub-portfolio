@@ -1,44 +1,29 @@
-import React, { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
-import Layout from './components/Layout';
-import Loader from './components/Loader';
-import Home from './pages/Home';
-import ProjectDetail from './components/ProjectDetail';
-import AllProjects from './pages/AllProjects';
-import NotFound from './pages/NotFound';
+import Layout from './components/layout/Layout';
+import HomePage from './pages/HomePage';
+import ServicesPage from './pages/ServicesPage';
+import WorkPage from './pages/WorkPage';
+import CaseStudyPage from './pages/CaseStudyPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsPage from './pages/TermsPage';
+import NotFoundPage from './pages/NotFoundPage';
 
-function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
+export default function App() {
   return (
-    <Layout>
-      {/*
-        Site-wide fallback meta tags. React 19 hoists <title>/<meta>/<link>
-        rendered anywhere in the tree to <head> automatically, and de-dupes
-        by tag identity — so a page rendering its own <SEO /> (see
-        src/components/SEO.jsx) further down the tree will take over from
-        this fallback once it mounts.
-      */}
-      <title>JSHub Agency | Premium Web & Mobile Development</title>
-      <meta
-        name="description"
-        content="JSHub is a premium digital agency engineering scalable web applications, mobile apps, video editing, and UI/UX design to accelerate your business growth."
-      />
-      <link rel="canonical" href="https://jshub.agency/" />
-
-      <AnimatePresence>
-        {isLoading && <Loader onLoadingComplete={() => setIsLoading(false)} />}
-      </AnimatePresence>
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<AllProjects />} />
-        <Route path="/project/:id" element={<ProjectDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Layout>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/work" element={<WorkPage />} />
+        <Route path="/work/:slug" element={<CaseStudyPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
-
-export default App;
