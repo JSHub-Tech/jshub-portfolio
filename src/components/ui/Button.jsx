@@ -7,6 +7,10 @@ const variants = {
     'bg-brand text-white hover:bg-brand-hover shadow-sm',
   secondary:
     'bg-white text-ink border border-line-light hover:border-ink/40',
+  light:
+    'bg-white text-ink hover:bg-canvas-sand shadow-sm',
+  lightOutline:
+    'bg-transparent text-white border border-white/40 hover:border-white',
   darkOutline:
     'bg-transparent text-white border border-line-dark hover:border-white/50',
   ghost:

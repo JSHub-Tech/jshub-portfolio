@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiSend, FiCheckCircle } from 'react-icons/fi';
+import { FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
 import { siteConfig } from '../../data/siteConfig';
 import { services } from '../../data/services';
 import Button from '../ui/Button';
@@ -19,11 +19,15 @@ const initialForm = {
   service: services[0].title,
   budget: budgetOptions[1],
   message: '',
+  botcheck: '',
 };
+
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
 
 export default function ContactForm() {
   const [formData, setFormData] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'sent' | 'mailto' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -49,37 +53,93 @@ export default function ContactForm() {
     return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    window.location.href = buildMailtoUrl();
-    setSubmitted(true);
+    if (formData.botcheck) return;
+
+    if (!WEB3FORMS_KEY) {
+      window.location.href = buildMailtoUrl();
+      setStatus('mailto');
+      return;
+    }
+
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New JSHub Inquiry: ${formData.service} (${formData.company || formData.name})`,
+          from_name: formData.name,
+          name: formData.name,
+          email: formData.email,
+          company: formData.company || 'Not provided',
+          service: formData.service,
+          budget: formData.budget,
+          message: formData.message,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setStatus('sent');
+      } else {
+        setErrorMessage(result.message || 'Could not send message. Please try again or email us directly.');
+        setStatus('error');
+      }
+    } catch {
+      setErrorMessage('Network error while sending. You can use the direct email option below.');
+      setStatus('error');
+    }
   };
 
   const inputClass =
     'w-full rounded-xl border border-stone-200 bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-light focus:border-ink focus:bg-white focus:outline-none transition-colors';
   const labelClass = 'block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2';
 
-  if (submitted) {
+  if (status === 'sent' || status === 'mailto') {
+    const isDirectApi = status === 'sent';
     return (
       <div className="rounded-3xl bg-white border border-stone-200 p-8 sm:p-10 text-center space-y-4">
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand mx-auto">
           <FiCheckCircle className="w-6 h-6" />
         </span>
-        <h3 className="text-2xl font-bold text-ink">Your email draft is ready</h3>
+        <h3 className="text-2xl font-bold text-ink">
+          {isDirectApi ? 'Inquiry received' : 'Your email draft is ready'}
+        </h3>
         <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
-          Your default mail app should open with your brief pre-filled for{' '}
-          <span className="font-medium text-ink">{siteConfig.email}</span>. If it
-          didn’t open, you can launch it directly below or reach us on WhatsApp.
+          {isDirectApi ? (
+            <>
+              Thanks, <span className="font-medium text-ink">{formData.name}</span>.
+              We’ve received your brief and will reply to{' '}
+              <span className="font-medium text-ink">{formData.email}</span> within one
+              business day.
+            </>
+          ) : (
+            <>
+              Your mail app should open with your brief pre-filled for{' '}
+              <span className="font-medium text-ink">{siteConfig.email}</span>. If it
+              didn’t open, launch it below or reach us on WhatsApp.
+            </>
+          )}
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
-          <Button href={buildMailtoUrl()} variant="primary">
-            Open Mail App
-          </Button>
+          {!isDirectApi && (
+            <Button href={buildMailtoUrl()} variant="primary">
+              Open Mail App
+            </Button>
+          )}
           <Button
             type="button"
             variant="secondary"
             onClick={() => {
-              setSubmitted(false);
+              setStatus('idle');
               setFormData(initialForm);
             }}
           >
@@ -93,8 +153,21 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl bg-white border border-stone-200 p-7 sm:p-10 space-y-5"
+      className="rounded-2xl sm:rounded-3xl bg-white border border-stone-200 p-5 sm:p-8 lg:p-10 space-y-5"
     >
+      {/* Honeypot field against spam bots */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        checked={Boolean(formData.botcheck)}
+        onChange={(e) =>
+          setFormData((prev) => ({ ...prev, botcheck: e.target.checked ? '1' : '' }))
+        }
+        className="hidden"
+        tabIndex={-1}
+        aria-hidden="true"
+      />
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="name" className={labelClass}>
@@ -104,6 +177,7 @@ export default function ContactForm() {
             id="name"
             name="name"
             type="text"
+            autoComplete="name"
             required
             placeholder="Alex Morgan"
             value={formData.name}
@@ -120,6 +194,7 @@ export default function ContactForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             placeholder="alex@company.com"
             value={formData.email}
@@ -137,6 +212,7 @@ export default function ContactForm() {
           id="company"
           name="company"
           type="text"
+          autoComplete="organization"
           placeholder="https://yourbrand.com"
           value={formData.company}
           onChange={handleChange}
@@ -200,9 +276,21 @@ export default function ContactForm() {
         />
       </div>
 
-      <Button type="submit" variant="primary" className="w-full py-3.5">
+      {status === 'error' && (
+        <div className="rounded-xl bg-brand-soft border border-brand/20 px-4 py-3 flex items-start gap-2.5 text-xs text-brand">
+          <FiAlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
+      <Button
+        type="submit"
+        variant="primary"
+        disabled={status === 'submitting'}
+        className="w-full py-3.5 disabled:opacity-60"
+      >
         <FiSend className="w-4 h-4" />
-        Send Project Inquiry
+        {status === 'submitting' ? 'Sending Inquiry...' : 'Send Project Inquiry'}
       </Button>
     </form>
   );

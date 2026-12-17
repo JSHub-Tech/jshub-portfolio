@@ -1,62 +1,62 @@
 export const processSteps = [
   {
     step: '01',
-    title: 'Discovery & Audit',
+    title: 'Review & Research',
     description:
-      'We analyze your offer, unit economics, competitors, and current funnel to pinpoint the highest-leverage growth gaps.',
+      'We look at your offer, competitors, website, and ads to find the biggest opportunities for quick wins.',
   },
   {
     step: '02',
-    title: 'Strategy & Roadmap',
+    title: 'Strategy & Action Plan',
     description:
-      'You get a clear 90-day plan—channels, creative angles, tracking setup, and KPI targets with zero fluff.',
+      'You get a clear 3-month plan covering which platforms to use, ad ideas, tracking setup, and clear targets with no guesswork.',
   },
   {
     step: '03',
-    title: 'Creative & Launch',
+    title: 'Design & Launch',
     description:
-      'We produce ad creatives, landing pages, and content calendars, then launch structured campaigns with clean attribution.',
+      'We produce your ad visuals, web pages, and posting calendar, then launch campaigns with clear tracking so you see what works.',
   },
   {
     step: '04',
-    title: 'Optimize & Scale',
+    title: 'Improve & Scale',
     description:
-      'Weekly creative sprints, bid optimization, and plain-English reporting so winning campaigns scale profitably.',
+      'Fresh ad tests every week, ongoing budget tuning, and simple reports so winning campaigns keep growing.',
   },
 ];
 
 export const agencyValues = [
   {
-    title: 'Revenue Over Vanity',
+    title: 'Sales Over Vanity Likes',
     description:
-      'Impressions and likes only matter when they translate into qualified leads, lower CAC, and real pipeline.',
+      'Views and likes only matter when they lead to qualified inquiries, lower cost per customer, and real sales.',
   },
   {
-    title: 'Creative Meets Data',
+    title: 'Creative Backed by Data',
     description:
-      'Modern growth is won with thumb-stopping creative backed by disciplined split-testing and clean analytics.',
+      'Modern growth comes from eye-catching visuals combined with testing what works best and clean tracking.',
   },
   {
     title: 'Full Account Ownership',
     description:
-      'Every ad account, pixel, and creative asset lives under your roof—complete transparency from day one.',
+      'Every ad account, tracking pixel, and creative file stays in your name—complete transparency from day one.',
   },
 ];
 
 export const operatingStandards = [
   {
     label: '01 / Turnaround',
-    title: '48-Hour Funnel Audit',
-    detail: 'Actionable channel, creative, and landing page diagnosis before we ever pitch a retainer.',
+    title: '48-Hour Marketing Review',
+    detail: 'A clear review of your ads, social pages, and website before you commit to anything.',
   },
   {
     label: '02 / Cadence',
-    title: 'Weekly Creative Sprints',
-    detail: 'Fresh ad angles, hooks, and landing page iterations shipped every week—never set-and-forget.',
+    title: 'Weekly Ad & Page Updates',
+    detail: 'New ad ideas, visuals, and page improvements every week—never left on autopilot.',
   },
   {
     label: '03 / Ownership',
     title: '100% Client-Owned Assets',
-    detail: 'Your ad accounts, analytics, domains, and raw creatives remain yours from day one.',
+    detail: 'Your ad accounts, analytics, domains, and raw creative files stay yours from day one.',
   },
 ];

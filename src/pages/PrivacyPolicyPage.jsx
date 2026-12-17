@@ -1,3 +1,4 @@
+import SEO from '../components/seo/SEO';
 import { siteConfig } from '../data/siteConfig';
 import Container from '../components/ui/Container';
 import SectionHeader from '../components/ui/SectionHeader';
@@ -31,17 +32,23 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="py-16 sm:py-24">
+    <>
+      <SEO
+        title="Privacy Policy"
+        description="Read how JSHub Digital Marketing Agency collects, uses, and protects inquiry and website information."
+        path="/privacy-policy"
+      />
+      <section className="py-12 sm:py-20">
       <Container>
         <div className="max-w-3xl">
           <SectionHeader
             eyebrow="Legal"
             title="Privacy Policy"
             description="Last updated: December 2026"
-            className="mb-12"
+            className="mb-8 sm:mb-12"
           />
 
-          <div className="space-y-8 rounded-3xl bg-white border border-stone-200 p-7 sm:p-10">
+          <div className="space-y-6 sm:space-y-8 rounded-2xl sm:rounded-3xl bg-white border border-stone-200 p-5 sm:p-8 lg:p-10 break-words">
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {siteConfig.legalName} (“JSHub”, “we”, “our”) respects your privacy
               and is committed to protecting the information you share when
@@ -60,5 +67,6 @@ export default function PrivacyPolicyPage() {
         </div>
       </Container>
     </section>
+    </>
   );
 }

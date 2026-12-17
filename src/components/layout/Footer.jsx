@@ -25,15 +25,15 @@ export default function Footer() {
 
   return (
     <footer className="bg-canvas-dark text-stone-300 border-t border-stone-800">
-      <Container className="py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+      <Container className="py-12 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-stone-800">
           {/* Brand */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-5 space-y-4">
             <BrandLogo theme="dark" />
             <p className="text-sm text-stone-400 leading-relaxed max-w-sm">
               {siteConfig.tagline}
             </p>
-            <div className="flex items-center gap-2.5 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
               {siteConfig.socialLinks.map((social) => {
                 const Icon = socialIconMap[social.label];
                 return (
@@ -54,7 +54,7 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="lg:col-span-2 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
               Company
             </p>
@@ -75,7 +75,7 @@ export default function Footer() {
           </div>
 
           {/* Legal */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="lg:col-span-2 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
               Legal
             </p>
@@ -91,7 +91,7 @@ export default function Footer() {
           </div>
 
           {/* Direct Contact */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-3 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
               Get in Touch
             </p>
@@ -99,7 +99,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white transition-colors break-all"
                 >
                   {siteConfig.email}
                 </a>
@@ -117,7 +117,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-stone-500">
           <p>© {year} {siteConfig.legalName}. All rights reserved.</p>
           <p>Digital Marketing • Creative • Growth</p>
         </div>
