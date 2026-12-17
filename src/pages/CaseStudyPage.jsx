@@ -4,7 +4,6 @@ import { caseStudies } from '../data/caseStudies';
 import Container from '../components/ui/Container';
 import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
-import CaseStudyVisual from '../components/sections/CaseStudyVisual';
 import CTASection from '../components/sections/CTASection';
 
 export default function CaseStudyPage() {
@@ -27,7 +26,7 @@ export default function CaseStudyPage() {
 
   return (
     <>
-      <section className="pt-12 pb-16 border-b border-stone-200/80 bg-canvas-dark text-white">
+      <section className="pt-12 pb-16 border-b border-line-dark bg-canvas-dark text-white">
         <Container>
           <Link
             to="/work"
@@ -43,18 +42,18 @@ export default function CaseStudyPage() {
                 <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
                   {study.category}
                 </span>
-                <span className="rounded-full border border-stone-700 px-3 py-1 text-xs text-stone-300">
+                <span className="rounded-full border border-line-dark px-3 py-1 text-xs text-stone-300">
                   {study.industry}
                 </span>
-                <span className="rounded-full border border-stone-700 px-3 py-1 text-xs text-stone-300">
+                <span className="rounded-full border border-line-dark px-3 py-1 text-xs text-stone-300">
                   {study.year}
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-bold text-white leading-[1.1]">
+              <h1 className="text-3xl sm:text-5xl font-bold text-white leading-[1.08]">
                 {study.headline}
               </h1>
-              <p className="mt-5 text-lg text-stone-300 leading-relaxed">
+              <p className="mt-5 text-base sm:text-lg text-stone-300 leading-[1.65]">
                 {study.summary}
               </p>
 
@@ -62,7 +61,7 @@ export default function CaseStudyPage() {
                 {study.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-2xl bg-canvas-charcoal border border-stone-800 p-4 sm:p-5"
+                    className="rounded-xl bg-canvas-charcoal border border-line-dark p-4 sm:p-5"
                   >
                     <p className="font-display text-2xl sm:text-3xl font-bold text-white">
                       {metric.value}
@@ -74,7 +73,13 @@ export default function CaseStudyPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <CaseStudyVisual type={study.visualType} metrics={study.metrics} />
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-line-dark bg-stone-900">
+                <img
+                  src={study.image}
+                  alt={study.imageAlt}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </Container>
@@ -86,12 +91,16 @@ export default function CaseStudyPage() {
             <div className="lg:col-span-8 space-y-10">
               <div>
                 <h2 className="text-xl font-bold text-ink mb-3">The Challenge</h2>
-                <p className="text-ink-muted leading-relaxed">{study.challenge}</p>
+                <p className="text-[15px] sm:text-base text-ink-muted leading-[1.7]">
+                  {study.challenge}
+                </p>
               </div>
 
               <div>
                 <h2 className="text-xl font-bold text-ink mb-3">The Strategy</h2>
-                <p className="text-ink-muted leading-relaxed">{study.strategy}</p>
+                <p className="text-[15px] sm:text-base text-ink-muted leading-[1.7]">
+                  {study.strategy}
+                </p>
               </div>
 
               <div>
@@ -102,7 +111,9 @@ export default function CaseStudyPage() {
                       <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
                         <FiCheck className="w-3.5 h-3.5" />
                       </span>
-                      <span className="leading-relaxed">{step}</span>
+                      <span className="text-[15px] sm:text-base leading-[1.65]">
+                        {step}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -110,13 +121,13 @@ export default function CaseStudyPage() {
             </div>
 
             <aside className="lg:col-span-4 space-y-6">
-              <div className="rounded-2xl bg-white border border-stone-200 p-6 space-y-4">
+              <div className="rounded-2xl bg-white border border-line-light p-6 space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                   Client
                 </p>
                 <p className="text-lg font-bold text-ink">{study.client}</p>
 
-                <div className="pt-4 border-t border-stone-100">
+                <div className="pt-4 border-t border-line-light">
                   <p className="text-xs font-semibold uppercase tracking-wider text-ink-light mb-3">
                     Channels
                   </p>
@@ -127,7 +138,7 @@ export default function CaseStudyPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-stone-100">
+                <div className="pt-4 border-t border-line-light">
                   <p className="text-xs font-semibold uppercase tracking-wider text-ink-light mb-3">
                     Deliverables
                   </p>

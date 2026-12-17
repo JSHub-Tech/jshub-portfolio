@@ -8,18 +8,18 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-20 sm:py-28">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
             <SectionHeader
-              eyebrow="FAQ"
+              eyebrow="05 / FAQ"
               title="Common questions before we start."
               description="Straight answers on how we structure retainers, accounts, and launch timelines."
             />
           </div>
 
-          <div className="lg:col-span-7 divide-y divide-stone-200 border-y border-stone-200">
+          <div className="lg:col-span-7 divide-y divide-line-light border-y border-line-light">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
@@ -27,10 +27,10 @@ export default function FaqSection() {
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left"
+                    className="w-full flex items-center justify-between gap-4 text-left group"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-base font-semibold text-ink">
+                    <span className="text-base font-semibold text-ink group-hover:text-brand transition-colors">
                       {item.question}
                     </span>
                     <span className="text-ink-muted shrink-0">
@@ -42,7 +42,7 @@ export default function FaqSection() {
                     </span>
                   </button>
                   {isOpen && (
-                    <p className="mt-3 text-sm text-ink-muted leading-relaxed pr-8">
+                    <p className="mt-3 text-[15px] text-ink-muted leading-[1.65] pr-8">
                       {item.answer}
                     </p>
                   )}

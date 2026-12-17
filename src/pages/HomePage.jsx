@@ -14,7 +14,7 @@ export default function HomePage() {
       <HeroSection />
       <ChannelMarquee />
       <ServicesGrid />
-      <WorkShowcase limit={2} />
+      <WorkShowcase limit={3} />
       <MetricsBar />
       <ProcessSection />
       <TestimonialsSection />

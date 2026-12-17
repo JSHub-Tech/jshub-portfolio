@@ -4,34 +4,30 @@ import Button from '../ui/Button';
 import Reveal from '../ui/Reveal';
 
 export default function CTASection({
-  eyebrow = 'Ready to Grow?',
-  title = 'Let’s build a marketing engine you can actually measure.',
-  description = 'Tell us about your brand and goals. We’ll review your current funnel and share clear recommendations within 48 hours.',
+  eyebrow = 'Ready to Start',
+  title = 'Let’s build a marketing engine you can measure.',
+  description = 'Share your goals and current channels. We’ll review your funnel and send back clear, actionable recommendations within 48 hours.',
 }) {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="pb-20 sm:pb-24">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-canvas-dark text-white px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
-            />
-            <div className="relative z-10 max-w-xl space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-400">
+          <div className="rounded-2xl bg-canvas-dark text-white px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border border-line-dark">
+            <div className="max-w-xl space-y-3">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-red-400">
                 {eyebrow}
               </p>
-              <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-bold text-white leading-[1.12]">
                 {title}
               </h2>
-              <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
+              <p className="text-[15px] sm:text-base text-stone-400 leading-[1.65]">
                 {description}
               </p>
             </div>
 
-            <div className="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Button to="/contact" variant="brand" className="px-7 py-3.5">
-                Start a Conversation
+                Book a Growth Audit
                 <FiArrowUpRight className="w-4 h-4" />
               </Button>
             </div>
